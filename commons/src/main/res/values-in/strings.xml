@@ -937,7 +937,7 @@
     <string name="font_monospace">Monospace</string>
     <string name="select_font_file">Pilih file font…</string>
     <string name="invalid_font_file">File font tidak valid</string>
-    <string name="more_fossify_apps">Aplikasi Fossify lainnya</string>
+    <string name="more_fossify_apps">Aplikasi ASKTech lainnya</string>
     <string name="rate_this_app">Beri penilaian untuk aplikasi ini</string>
     <string name="badge_deprecated">(tidak digunakan lagi)</string>
     <string name="label_with_badge">%1$s %2$s</string>

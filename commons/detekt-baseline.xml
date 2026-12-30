@@ -972,7 +972,7 @@
     <ID>MaxLineLength:Activity.kt$if</ID>
     <ID>MaxLineLength:Activity.kt$return</ID>
     <ID>MaxLineLength:Activity.kt$showPickSecondsDialog(seconds, isSnoozePicker, showSecondsAtCustomDialog, showDuringDayOption, cancelCallback, callback)</ID>
-    <ID>MaxLineLength:Activity.kt$val packageName = if (baseConfig.appId.contains(".debug", true)) "org.fossify.phone.debug" else "org.fossify.phone"</ID>
+    <ID>MaxLineLength:Activity.kt$val packageName = if (baseConfig.appId.contains(".debug", true)) "in.asktech.android.mycalllog.debug" else "in.asktech.android.mycalllog"</ID>
     <ID>MaxLineLength:ActivityExtensions.kt$"You are using a fake version of the app. For your own safety download the original one from www.fossify.org. Thanks"</ID>
     <ID>MaxLineLength:ActivityExtensions.kt$fun</ID>
     <ID>MaxLineLength:AlertDialog.kt$// in dialogs, lets use findViewById, because while some dialogs use MyEditText, material theme dialogs use TextInputEditText so the system takes care of it</ID>

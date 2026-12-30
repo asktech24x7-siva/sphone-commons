@@ -929,7 +929,7 @@
     <string name="select_font_file">フォントファイルを選択…</string>
     <string name="invalid_font_file">無効なフォントファイルです</string>
     <string name="known_issues">既知の問題</string>
-    <string name="more_fossify_apps">他のFossifyアプリ</string>
+    <string name="more_fossify_apps">他のASKTechアプリ</string>
     <string name="badge_deprecated">(廃止予定)</string>
     <string name="label_with_badge">%1$s %2$s</string>
 </resources>

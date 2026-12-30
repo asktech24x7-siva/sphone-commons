@@ -894,7 +894,7 @@
     <string name="font_monospace">Tarte bakarrekoa</string>
     <string name="select_font_file">Aukeratu letra moten fitxategia…</string>
     <string name="invalid_font_file">Baliorik gabeko letra mota fitxategia</string>
-    <string name="more_fossify_apps">Fossify aplikazio gehiago</string>
+    <string name="more_fossify_apps">ASKTech aplikazio gehiago</string>
     <string name="rate_this_app">Baloratu aplikazio hau</string>
     <string name="badge_deprecated">(zaharkitua)</string>
     <string name="label_with_badge">%1$s %2$s</string>

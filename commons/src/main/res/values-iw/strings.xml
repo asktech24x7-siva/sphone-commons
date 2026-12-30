@@ -949,7 +949,7 @@
         <item quantity="two">לפני %d דקות</item>
         <item quantity="other">לפני %d דקות</item>
     </plurals>
-    <string name="more_fossify_apps">עוד אפליקציות Fossify</string>
+    <string name="more_fossify_apps">עוד אפליקציות ASKTech</string>
     <string name="rate_this_app">דרג את האפליקציה</string>
     <plurals name="years_before">
         <item quantity="one">לפני שנה %d</item>

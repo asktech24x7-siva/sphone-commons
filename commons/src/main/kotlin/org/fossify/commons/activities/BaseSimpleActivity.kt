@@ -195,7 +195,8 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         WindowCompat.enableEdgeToEdge(window)
         registerBackPressedCallback()
 
-        if (!packageName.startsWith("org.fossify.", true)) {
+        if (!(packageName.startsWith("org.fossify.", true)
+                || packageName.startsWith("in.asktech.android.", true))) {
             if ((0..50).random() == 10 || baseConfig.appRunCount % 100 == 0) {
                 showModdedAppWarning()
             }
@@ -649,7 +650,8 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     fun startCustomizationActivity() {
-        if (!packageName.contains("yfissof".reversed(), true)) {
+        if (!(packageName.contains("yfissof".reversed(), true)
+                || packageName.startsWith("in.asktech.android.", true))) {
             if (baseConfig.appRunCount > 100) {
                 showModdedAppWarning()
                 return

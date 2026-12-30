@@ -959,7 +959,7 @@
     <string name="translation_chuvash">Tšuvassi</string>
     <string name="faq_2_text_commons"><![CDATA[\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Tottakai. Voit levittää sovelluksista sanaa tai antaa arvosteluita. Voit myös auttaa kääntämällä sovelluksia uusille kielille tai päivittämällä jo olemassaolevia kieliä.\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Käännösohjeet seuraavasta <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">osoitteesta</a> tai ottamalla yhteyttä osoitteeseen <a href="mailto:hello@fossify.org">hello@fossify.org</a>\n \u0020 \u0020 \u0020 \u0020]]></string>
     <string name="contributors_label"><![CDATA[\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Tämä lista sisältää Fossify-perheen sovellusten kehityksessä autteneet henkilöt. Käännökset on tehty vapaaehtoisten voimin. Ota yhteyttä mikäli haluat auttaa. Käännösohjeet seuraavasta: <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">osoitteesta</a>. Voit myös olla yhteydessä osoitteeseen <a href="mailto:hello@fossify.org">hello@fossify.org</a>\n\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Kiitos kaikille kehitystyössä avustaneille ja tukijoille!\n \u0020 \u0020 \u0020 \u0020]]></string>
-    <string name="more_fossify_apps">Lisää Fossify-sovelluksia</string>
+    <string name="more_fossify_apps">Lisää ASKTech-sovelluksia</string>
     <string name="rate_this_app">Arvostele sovellus</string>
     <string name="requires_fossify_thank_you">Vaatii Fossify Thank You:n</string>
     <string name="evalex_title">EvalEx (matemaattisen lausekkeen arviointi)</string>

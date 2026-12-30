@@ -1044,7 +1044,7 @@
     <string name="confirm_storage_access_restricted_text">Ze względu na ograniczenia systemowe ten folder jest niedostępny.</string>
     <string name="confirm_storage_access_restricted_text_open_system">Otwórz w aplikacji systemowej</string>
     <string name="confirm_storage_access_restricted_text_not_found">Nie znaleziono systemowej aplikacji menedżera plików</string>
-    <string name="more_fossify_apps">Więcej aplikacji Fossify</string>
+    <string name="more_fossify_apps">Więcej aplikacji ASKTech</string>
     <string name="rate_this_app">Oceń tę aplikację</string>
     <string name="evalex_title">EvalEx (obliczanie wyrażeń matematycznych)</string>
     <string name="requires_fossify_thank_you">Wymaga aplikacji „Fossify Thank You”</string>
