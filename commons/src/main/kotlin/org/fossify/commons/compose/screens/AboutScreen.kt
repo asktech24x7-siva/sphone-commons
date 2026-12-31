@@ -23,6 +23,7 @@ private val titleStartPadding = Modifier.padding(start = 40.dp)
 internal fun AboutScreen(
     goBack: () -> Unit,
     helpUsSection: @Composable () -> Unit,
+    fossifySection: @Composable () -> Unit,
     aboutSection: @Composable () -> Unit,
     socialSection: @Composable () -> Unit,
     otherSection: @Composable () -> Unit,
@@ -30,6 +31,7 @@ internal fun AboutScreen(
     SimpleColumnScaffold(title = stringResource(id = R.string.about), goBack = goBack) {
         aboutSection()
         helpUsSection()
+        fossifySection()
         socialSection()
         otherSection()
 //        SettingsListItem(text = stringResource(id = R.string.about_footer))
@@ -40,11 +42,10 @@ internal fun AboutScreen(
 internal fun HelpUsSection(
     onRateThisAppClick: () -> Unit,
     onInviteClick: () -> Unit,
-    onContributorsClick: () -> Unit,
+    onMoreAppsClick: () -> Unit,
     showRateUs: Boolean,
     showInvite: Boolean,
-    showDonate: Boolean,
-    onDonateClick: () -> Unit,
+    showMoreApps: Boolean,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -68,6 +69,32 @@ internal fun HelpUsSection(
             )
         }
 
+        if (showMoreApps) {
+            TwoLinerTextItem(
+                click = onMoreAppsClick,
+                text = stringResource(id = R.string.more_fossify_apps),
+                icon = R.drawable.ic_apps_vector
+            )
+        }
+
+        SettingsHorizontalDivider()
+    }
+}
+
+@Composable
+internal fun FossifySection(
+    onContributorsClick: () -> Unit,
+    showDonate: Boolean,
+    onDonateClick: () -> Unit,
+    showMoreApps: Boolean,
+    onMoreAppsClick: () -> Unit,
+) {
+    SettingsGroup(title = {
+        SettingsTitleTextComponent(
+            text = stringResource(id = R.string.fossify),
+            modifier = titleStartPadding
+        )
+    }) {
         TwoLinerTextItem(
             click = onContributorsClick,
             text = stringResource(id = R.string.contributors),
@@ -82,14 +109,20 @@ internal fun HelpUsSection(
             )
         }
 
+        if (showMoreApps) {
+            TwoLinerTextItem(
+                click = onMoreAppsClick,
+                text = stringResource(id = R.string.more_fossify_original_apps),
+                icon = R.drawable.ic_apps_vector
+            )
+        }
+
         SettingsHorizontalDivider()
     }
 }
 
 @Composable
 internal fun OtherSection(
-    showMoreApps: Boolean,
-    onMoreAppsClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
     onLicenseClick: () -> Unit,
     versionName: String,
@@ -102,14 +135,6 @@ internal fun OtherSection(
             modifier = titleStartPadding
         )
     }) {
-        if (showMoreApps) {
-            TwoLinerTextItem(
-                click = onMoreAppsClick,
-                text = stringResource(id = R.string.more_fossify_apps),
-                icon = R.drawable.ic_apps_vector
-            )
-        }
-
         TwoLinerTextItem(
             click = onPrivacyPolicyClick,
             text = stringResource(id = R.string.privacy_policy),
@@ -141,6 +166,7 @@ internal fun AboutSection(
     onFAQClick: () -> Unit,
     onKnownIssuesClick: () -> Unit,
     onEmailClick: () -> Unit,
+    onWebsiteClick: () -> Unit,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -169,6 +195,13 @@ internal fun AboutSection(
             text = stringResource(id = R.string.my_email),
             icon = R.drawable.ic_contact_support_outline_vector
         )
+
+        TwoLinerTextItem(
+            click = onWebsiteClick,
+            text = stringResource(id = R.string.website),
+            icon = R.drawable.ic_globe_vector
+        )
+
         SettingsHorizontalDivider()
     }
 }
@@ -176,8 +209,7 @@ internal fun AboutSection(
 @Composable
 internal fun SocialSection(
     onGithubClick: () -> Unit,
-    onRedditClick: () -> Unit,
-    onTelegramClick: () -> Unit,
+    onFacebookClick: () -> Unit,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -192,14 +224,9 @@ internal fun SocialSection(
             tint = SimpleTheme.colorScheme.onSurface
         )
         SocialText(
-            click = onRedditClick,
-            text = stringResource(id = R.string.reddit),
-            icon = R.drawable.ic_reddit_vector,
-        )
-        SocialText(
-            click = onTelegramClick,
-            text = stringResource(id = R.string.telegram),
-            icon = R.drawable.ic_telegram_vector,
+            click = onFacebookClick,
+            text = "Facebook",
+            icon = R.drawable.ic_facebook_vector,
         )
         SettingsHorizontalDivider()
     }
@@ -245,11 +272,19 @@ private fun AboutScreenPreview() {
                 HelpUsSection(
                     onRateThisAppClick = {},
                     onInviteClick = {},
-                    onContributorsClick = {},
+                    onMoreAppsClick = {},
                     showRateUs = true,
                     showInvite = true,
+                    showMoreApps = true
+                )
+            },
+            fossifySection = {
+                FossifySection(
+                    onContributorsClick = {},
                     showDonate = true,
-                    onDonateClick = {}
+                    onDonateClick = {},
+                    showMoreApps = true,
+                    onMoreAppsClick = {}
                 )
             },
             aboutSection = {
@@ -258,19 +293,18 @@ private fun AboutScreenPreview() {
                     setupKnownIssues = true,
                     onFAQClick = {},
                     onKnownIssuesClick = {},
-                    onEmailClick = {})
+                    onEmailClick = {},
+                    onWebsiteClick = {}
+                )
             },
             socialSection = {
                 SocialSection(
                     onGithubClick = {},
-                    onRedditClick = {},
-                    onTelegramClick = {}
+                    onFacebookClick = {}
                 )
             }
         ) {
             OtherSection(
-                showMoreApps = true,
-                onMoreAppsClick = {},
                 onPrivacyPolicyClick = {},
                 onLicenseClick = {},
                 versionName = "5.0.4",

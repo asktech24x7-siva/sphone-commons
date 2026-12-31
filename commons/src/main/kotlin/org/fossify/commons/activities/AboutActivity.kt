@@ -23,6 +23,7 @@ import org.fossify.commons.compose.alert_dialog.rememberAlertDialogState
 import org.fossify.commons.compose.extensions.enableEdgeToEdgeSimple
 import org.fossify.commons.compose.screens.AboutScreen
 import org.fossify.commons.compose.screens.AboutSection
+import org.fossify.commons.compose.screens.FossifySection
 import org.fossify.commons.compose.screens.HelpUsSection
 import org.fossify.commons.compose.screens.OtherSection
 import org.fossify.commons.compose.screens.SocialSection
@@ -77,11 +78,19 @@ class AboutActivity : BaseComposeActivity() {
                         HelpUsSection(
                             onRateThisAppClick = ::onRateThisAppClick,
                             onInviteClick = ::onInviteClick,
+                            onMoreAppsClick = ::launchMoreAppsFromUsIntent,
+                            showInvite = showGoogleRelations || showGithubRelations,
+                            showRateUs = showGoogleRelations,
+                            showMoreApps = showGoogleRelations
+                        )
+                    },
+                    fossifySection = {
+                        FossifySection(
                             onContributorsClick = ::onContributorsClick,
                             showDonate = showDonationLinks,
                             onDonateClick = ::onDonateClick,
-                            showInvite = showGoogleRelations || showGithubRelations,
-                            showRateUs = showGoogleRelations
+                            showMoreApps = showGoogleRelations,
+                            onMoreAppsClick = ::launchOriginalFossifyAppsIntent
                         )
                     },
                     aboutSection = {
@@ -94,35 +103,38 @@ class AboutActivity : BaseComposeActivity() {
                                 onKnownIssuesClick = ::launchIssueTracker,
                                 onEmailClick = {
                                     onEmailClick(onEmailClickAlertDialogState::show)
-                                }
+                                },
+                                onWebsiteClick = ::onWebsiteClick
                             )
                         }
                     },
                     socialSection = {
                         SocialSection(
                             onGithubClick = ::onGithubClick,
-                            onRedditClick = ::onRedditClick,
-                            onTelegramClick = ::onTelegramClick
+                            onFacebookClick = ::onFacebookClick
+                        )
+                    },
+                    otherSection = {
+                        val (versionName, packageName) = getPackageInfo()
+                        OtherSection(
+                            onPrivacyPolicyClick = ::onPrivacyPolicyClick,
+                            onLicenseClick = ::onLicenseClick,
+                            versionName = versionName,
+                            packageName = packageName,
+                            onVersionClick = ::onVersionClick
                         )
                     }
-                ) {
-                    val (versionName, packageName) = getPackageInfo()
-                    OtherSection(
-                        showMoreApps = showGoogleRelations,
-                        onMoreAppsClick = ::launchMoreAppsFromUsIntent,
-                        onPrivacyPolicyClick = ::onPrivacyPolicyClick,
-                        onLicenseClick = ::onLicenseClick,
-                        versionName = versionName,
-                        packageName = packageName,
-                        onVersionClick = ::onVersionClick
-                    )
-                }
+                )
             }
         }
     }
 
+    private fun launchOriginalFossifyAppsIntent() {
+        launchViewIntent("https://play.google.com/store/apps/dev?id=7297838378654322558")
+    }
+
     private fun getGithubUrl(): String {
-        return "https://github.com/FossifyOrg/${intent.getStringExtra(APP_REPOSITORY_NAME)}"
+        return "https://github.com/asktech24x7-siva/${intent.getStringExtra(APP_REPOSITORY_NAME)}"
     }
 
     @Composable
@@ -266,23 +278,23 @@ class AboutActivity : BaseComposeActivity() {
     }
 
     private fun onGithubClick() {
-        launchViewIntent("https://github.com/FossifyOrg")
+        launchViewIntent("https://github.com/asktech24x7-siva")
     }
 
-    private fun onRedditClick() {
-        launchViewIntent("https://www.reddit.com/r/Fossify")
+    private fun onFacebookClick() {
+        launchViewIntent("https://www.facebook.com/profile.php?id=100071143659743")
     }
 
-
-    private fun onTelegramClick() {
-        launchViewIntent("https://t.me/Fossify")
+    private fun onWebsiteClick() {
+        launchViewIntent("https://asktech24x7-siva.github.io/sphone")
     }
 
     private fun onPrivacyPolicyClick() {
-        val appId = baseConfig.appId.removeSuffix(".debug")
+        /*val appId = baseConfig.appId.removeSuffix(".debug")
             .removePrefix("org.fossify.")
         val url = "https://www.fossify.org/policy/$appId"
-        launchViewIntent(url)
+        launchViewIntent(url)*/
+        launchViewIntent("https://asktech24x7-siva.github.io/sphone/#privacy-policy")
     }
 
     private fun onLicenseClick() {
