@@ -17,6 +17,7 @@ import org.fossify.commons.dialogs.PurchaseThankYouDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.applyFontToViewRecursively
 import org.fossify.commons.extensions.baseConfig
+import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.canAccessGlobalConfig
 import org.fossify.commons.extensions.checkAppIconColor
@@ -916,13 +917,9 @@ class CustomizationActivity : BaseSimpleActivity() {
     private fun getMaterialYouString() = getString(R.string.system_default)
 
     private fun showOrHideThankYouFeatures() {
-        val showThankYouFeatures = canAccessGlobalConfig()
-                || resources.getBoolean(R.bool.is_google_play_build)
-        binding.applyToAllNote.beVisibleIf(!canAccessGlobalConfig())
-        binding.applyToAllHolder.beVisibleIf(showThankYouFeatures)
-        binding.applyToAllDivider.root.beVisibleIf(showThankYouFeatures)
-        binding.settingsAllFossifyAppsLabel.beVisibleIf(showThankYouFeatures)
-        binding.applyToAllSwitch.isChecked = baseConfig.isGlobalThemeEnabled
-        updateApplyToAllColors()
+        binding.applyToAllNote.beGone()
+        binding.applyToAllHolder.beGone()
+        binding.applyToAllDivider.root.beGone()
+        binding.settingsAllFossifyAppsLabel.beGone()
     }
 }
